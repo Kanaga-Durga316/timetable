@@ -2,17 +2,17 @@ import React from 'react';
 
 const Sidebar = ({ currentView, setCurrentView }) => {
   const menuItems = [
-    { id: 'form', icon: '📅', label: 'Create Timetable' },
-    { id: 'view-timetable', icon: '👁️', label: 'View Timetable' },
-    { id: 'reports', icon: '📊', label: 'Reports' },
-    { id: 'settings', icon: '⚙️', label: 'Settings' },
+    { id: 'form', label: 'Create Timetable' },
+    { id: 'view-timetable', label: 'View Timetable' },
+    { id: 'reports', label: 'Reports' },
+    { id: 'settings', label: 'Settings' },
   ];
 
   return (
     <div className="sidebar">
       <div className="sidebar-header">
         <div className="logo">
-          <span className="logo-icon">🎓</span>
+          <span className="logo-icon"></span>
           <span className="logo-text">College ERP</span>
         </div>
         <p className="logo-subtitle">Timetable Manager</p>

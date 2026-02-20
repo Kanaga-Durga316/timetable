@@ -1,32 +1,36 @@
 import React from 'react';
-import './ViewTimetable.css';
 
-const YEAR_OPTIONS = [
-  { id: 'I Year', label: 'First Year', description: 'Freshman Year' },
-  { id: 'II Year', label: 'Second Year', description: 'Sophomore Year' },
-  { id: 'III Year', label: 'Third Year', description: 'Junior Year' },
-  { id: 'IV Year', label: 'Final Year', description: 'Senior Year' },
-];
-
-const StudentYearSelect = ({ onSelectYear, onBack }) => {
+const StudentYearSelect = ({ years, onSelect, onBack, csvLoaded }) => {
   return (
     <div className="selection-screen">
       <div className="selection-header">
         <button className="back-btn" onClick={onBack}>
           ← Back
         </button>
-        <h2>👨‍🎓 Select Your Year</h2>
+        <h2>Select Year</h2>
       </div>
+      
+      {!csvLoaded && (
+        <div className="csv-warning-banner">
+           No CSV data loaded. Please upload a CSV file first.
+        </div>
+      )}
+      
       <div className="year-options">
-        {YEAR_OPTIONS.map(year => (
-          <button
-            key={year.id}
+        {years.map(year => (
+          <div 
+            key={year} 
             className="year-card"
-            onClick={() => onSelectYear(year.id)}
+            onClick={() => csvLoaded && onSelect(year)}
+            style={!csvLoaded ? { opacity: 0.5, cursor: 'not-allowed' } : {}}
           >
-            <div className="year-label">{year.label}</div>
-            <div className="year-description">{year.description}</div>
-          </button>
+            <div className="year-label">{year}</div>
+            <div className="year-description">
+              {year === 'Second Year' && 'View Second Year timetable'}
+              {year === 'Third Year' && 'View Third Year timetable'}
+              {year === 'Final Year' && 'View Final Year timetable'}
+            </div>
+          </div>
         ))}
       </div>
     </div>

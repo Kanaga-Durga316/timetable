@@ -5,14 +5,14 @@ const DraftListModal = ({ drafts, onClose, onLoadDraft, onDeleteDraft }) => {
     <div className="modal-overlay" onClick={onClose}>
       <div className="draft-list-modal" onClick={e => e.stopPropagation()}>
         <div className="draft-list-header">
-          <h2 className="draft-list-title">📝 Saved Drafts</h2>
+          <h2 className="draft-list-title"> Saved Drafts</h2>
           <button className="draft-list-close" onClick={onClose}>✕</button>
         </div>
         
         <div className="draft-list-content">
           {drafts.length === 0 ? (
             <div className="draft-list-empty">
-              <div className="draft-list-empty-icon">📋</div>
+              <div className="draft-list-empty-icon"></div>
               <p>No draft timetables saved yet.</p>
               <p className="draft-list-empty-hint">Create and save a timetable as draft to see it here.</p>
             </div>
@@ -60,13 +60,13 @@ const DraftListModal = ({ drafts, onClose, onLoadDraft, onDeleteDraft }) => {
                       className="btn btn-primary btn-sm" 
                       onClick={() => onLoadDraft(draft)}
                     >
-                      👁️ View/Edit
+                       View/Edit
                     </button>
                     <button 
                       className="btn btn-danger btn-sm" 
                       onClick={() => onDeleteDraft(draft.id)}
                     >
-                      🗑️ Delete
+                      Delete
                     </button>
                   </div>
                 </div>

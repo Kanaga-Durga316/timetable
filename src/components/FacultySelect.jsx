@@ -1,30 +1,69 @@
-import React from 'react';
-import './ViewTimetable.css';
+import React, { useState } from 'react';
 
-const FacultySelect = ({ staffList, onSelectStaff, onBack }) => {
+const FacultySelect = ({ staff, onSelect, onBack, csvLoaded }) => {
+  const [searchTerm, setSearchTerm] = useState('');
+
+  // Filter staff based on search
+  const filteredStaff = staff.filter(s => 
+    s.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   return (
     <div className="selection-screen">
       <div className="selection-header">
         <button className="back-btn" onClick={onBack}>
           ← Back
         </button>
-        <h2>👨‍🏫 Select Faculty Member</h2>
+        <h2>Select Staff Member</h2>
       </div>
+      
+      {!csvLoaded && (
+        <div className="csv-warning-banner">
+           No CSV data loaded. Please upload a CSV file first.
+        </div>
+      )}
+      
       <div className="faculty-select-container">
-        <label htmlFor="staff-select">Select Staff Name:</label>
-        <select
-          id="staff-select"
-          className="staff-dropdown"
-          onChange={(e) => onSelectStaff(e.target.value)}
-          defaultValue=""
-        >
-          <option value="" disabled>-- Select a staff member --</option>
-          {staffList.map(staff => (
-            <option key={staff.id} value={staff.name}>
-              {staff.name} ({staff.designation})
-            </option>
-          ))}
-        </select>
+        <label>Search Staff Name</label>
+        <input
+          type="text"
+          className="form-input"
+          placeholder="Search by name..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          disabled={!csvLoaded}
+        />
+        
+        {searchTerm && (
+          <div className="search-results-count">
+            Found {filteredStaff.length} staff member(s)
+          </div>
+        )}
+        
+        <div className="staff-list">
+          {filteredStaff.length > 0 ? (
+            filteredStaff.map((name, index) => (
+              <div 
+                key={index} 
+                className="staff-item"
+                onClick={() => csvLoaded && onSelect(name)}
+                style={!csvLoaded ? { opacity: 0.5, cursor: 'not-allowed' } : {}}
+              >
+                <div className="staff-avatar">
+                  {name.split(' ').map(n => n[0]).join('')}
+                </div>
+                <div className="staff-info">
+                  <div className="staff-name">{name}</div>
+                  <div className="staff-role">Faculty Member</div>
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="no-staff-found">
+              No staff members found matching "{searchTerm}"
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

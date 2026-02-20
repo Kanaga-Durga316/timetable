@@ -43,14 +43,14 @@ const Modal = ({ onClose, onConfirm, forwardTo, setForwardTo }) => {
 
         <div className="modal-actions">
           <button className="btn btn-secondary" onClick={onClose}>
-            ❌ Cancel
+             Cancel
           </button>
           <button 
             className="btn btn-primary" 
             onClick={onConfirm}
             disabled={!forwardTo}
           >
-            📤 Forward Timetable
+             Forward Timetable
           </button>
         </div>
       </div>

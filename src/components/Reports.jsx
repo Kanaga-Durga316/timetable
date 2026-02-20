@@ -116,7 +116,7 @@ const Reports = ({ mockData }) => {
       {/* Empty State */}
       {selectedYear && !selectedTimetable && (
         <div className="reports-empty">
-          <div className="reports-empty-icon">📋</div>
+          <div className="reports-empty-icon"></div>
           <h3>No Timetable Found</h3>
           <p>There is no approved timetable available for {selectedYear}.</p>
           <p style={{ fontSize: '12px', color: '#94A3B8', marginTop: '8px' }}>
@@ -128,7 +128,7 @@ const Reports = ({ mockData }) => {
       {/* Initial State */}
       {!selectedYear && (
         <div className="reports-initial">
-          <div className="reports-initial-icon">📊</div>
+          <div className="reports-initial-icon"></div>
           <h3>Select a Year</h3>
           <p>Click on one of the buttons above to view the timetable for that year.</p>
         </div>
